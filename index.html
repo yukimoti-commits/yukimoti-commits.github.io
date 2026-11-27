@@ -431,7 +431,7 @@ html{scroll-behavior:smooth}
     var w=WORKS[i],h='<button type="button" class="x" aria-label="閉じる"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14181D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
       +'<p class="d">'+esc(w.date)+'</p><h3 id="wd-title">'+esc(w.title)+'</h3><p class="r">担当：'+esc(w.role)+'</p><p class="ds">'+esc(w.desc)+'</p>';
     if(w.story) h+='<div class="st"><p class="l">REPORT ／ 現場の様子</p><p class="t">'+esc(w.story)+'</p></div>';
-    if(w.photos&&w.photos.length) h+='<div class="ph">'+w.photos.map(function(p,k){return '<img loading="lazy" src="'+esc(p)+'" alt="'+esc(w.title)+' の様子 '+(k+1)+'">';}).join('')+'</div>';
+    if(w.photos&&w.photos.length) h+='<div class="ph">'+w.photos.map(function(p,k){return '<img src="'+esc(p.src||p)+'" alt="'+esc(p.alt||(w.title+' の様子 '+(k+1)))+'">';}).join('')+'</div>';
     if(w.instagram&&w.instagram.length) h+='<div class="ig">'+w.instagram.map(function(id){return '<iframe src="https://www.instagram.com/p/'+esc(id)+'/embed/captioned/" loading="lazy" title="Instagramの投稿" allowtransparency="true"></iframe>';}).join('')+'</div>';
     if(w.link) h+='<a class="lk" href="'+esc(w.link)+'" target="_blank" rel="noopener">関連する投稿を見る →</a>';
     box.innerHTML=h; box.querySelector('.x').onclick=function(){dlg.close();};

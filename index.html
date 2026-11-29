@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=Inter+Tight:wght@500&display=swap" rel="stylesheet">
 <style>
+.pin{transition:transform .2s ease}.pin:hover{transform:translate(-50%,-50%) scale(1.08)!important}
 .wcard{transition:transform .25s ease,box-shadow .25s ease}.wcard:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(20,24,29,.10)!important}
 .mail-link .u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1)}
 .mail-link:hover .u{background-size:100% 1.5px}
@@ -40,6 +41,31 @@ html{scroll-behavior:smooth}
 #wd .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#EEF2F5}
 #wd .ig{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:16px}
 #wd .ig iframe{width:100%;max-width:540px;height:min(760px,80vh);border:1px solid #E6EAEE;border-radius:12px;background:#fff}
+#works .mapwrap{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+#works .mapcol{flex:1 1 360px;max-width:520px;display:flex;flex-direction:column;gap:20px}
+#works .map{position:relative;width:100%}
+#works .map svg{position:absolute;inset:0;width:100%;height:100%}
+#works .pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #0A72B0;background:#fff;color:#0A72B0;font:700 15px 'Space Grotesk',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(20,24,29,.12);transition:transform .2s ease}
+#works .pin:hover{transform:translate(-50%,-50%) scale(1.08)}
+#works .pin[aria-pressed=true],#works .chip[aria-pressed=true]{background:#0A72B0;color:#fff}
+#works .pin[aria-pressed=true]{box-shadow:0 0 0 8px rgba(10,114,176,.15)}
+#works .pinlabel{position:absolute;font-size:12px;font-weight:700;color:#14181D;white-space:nowrap;background:rgba(245,247,249,.9);padding:2px 6px;border-radius:6px;pointer-events:none}
+#works .chips{display:flex;flex-wrap:wrap;gap:10px}
+#works .chip{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:2px solid #0A72B0;background:#fff;color:#0A72B0;border-radius:999px;padding:10px 16px;min-height:44px}
+#works .panels{flex:999 1 420px;min-width:0}
+#works .panel{display:flex;flex-direction:column;gap:16px}
+#works .panel[hidden]{display:none}
+#works .ph2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#works .ph2 h3{margin:0;font-size:24px;font-weight:900}
+#works .ph2 p{margin:0;font:700 13px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#0A72B0}
+#works .list{display:flex;flex-direction:column;gap:12px}
+#works .row{text-align:left;font:inherit;color:inherit;cursor:pointer;background:#fff;border:0;border-radius:14px;padding:0;overflow:hidden;display:flex;align-items:stretch;box-shadow:0 1px 3px rgba(20,24,29,.06)}
+#works .row img{flex:0 0 120px;width:120px;object-fit:cover;background:#E6EBEF}
+#works .row .tx{flex:1;min-width:0;padding:16px 20px;display:flex;flex-direction:column;gap:4px}
+#works .row .d{font:700 12px 'Space Grotesk',sans-serif;letter-spacing:.08em;color:#0A72B0}
+#works .row .t{font-size:16px;font-weight:700;line-height:1.5}
+#works .row .m{font-size:13px;color:#4A5561}
+#works .row .ar{flex:0 0 auto;align-self:center;padding:0 18px;font-size:18px;color:#0A72B0}
 #wd .lk{margin-top:6px;align-self:flex-start;font-size:14px;font-weight:700;color:#0A72B0}
 </style>
 </head>
@@ -50,7 +76,7 @@ html{scroll-behavior:smooth}
 <div style="max-width:1200px;margin:0 auto;padding:20px 32px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center">
 <a href="#top" class="en" style="font-weight:700;font-size:18px">KOSEI OBARA</a>
 <nav class="en" style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px;font-weight:500">
-<a href="#about">ABOUT</a><a href="#works">WORKS</a><a href="#career">CAREER</a><a href="#vision">VISION</a><a href="#contact">CONTACT</a>
+<a href="#about">ABOUT</a><a href="#works">MAP</a><a href="#career">CAREER</a><a href="#vision">VISION</a><a href="#contact">CONTACT</a>
 </nav>
 </div>
 </header>
@@ -61,7 +87,7 @@ html{scroll-behavior:smooth}
 <h1 style="margin:0;font-size:clamp(40px,5.6vw,72px);font-weight:900;line-height:1.2">誰かの夢のために、<br>動く。</h1>
 <p style="margin:0;font-size:17px;line-height:1.95;color:#4A5561;max-width:620px">小原光正（おばら こうせい）。eスポーツを軸に、企画立案から当日の運営まで一貫して手がけるイベントプロデューサー。イベントを「開く」ことより、人が挑戦できる「場を創る」ことを大切にしています。</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
-<a href="#works" style="background:#0A72B0;color:#FFFFFF;font-weight:700;padding:14px 28px;border-radius:999px;font-size:15px">実績を見る</a>
+<a href="#works" style="background:#0A72B0;color:#FFFFFF;font-weight:700;padding:14px 28px;border-radius:999px;font-size:15px">現場マップを見る</a>
 <a href="#contact" style="border:1px solid #C9D1D9;padding:14px 28px;border-radius:999px;font-size:15px;font-weight:500">お仕事の相談</a>
 </div>
 </div>
@@ -87,232 +113,41 @@ html{scroll-behavior:smooth}
 </section>
 
 <section id="works" style="background:#F5F7F9">
-<div style="max-width:1200px;margin:0 auto;padding:112px 32px;display:flex;flex-direction:column;gap:44px">
-<div><p class="en" style="margin:0;color:#0A72B0;font-size:13px;font-weight:700">WORKS</p><h2 style="margin:10px 0 0;font-size:34px;font-weight:900">実績</h2></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px">
-
-<button type="button" class="wcard" data-work="0" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.10</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">FNCS 2026 ソロ ASIA</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">アシスタントディレクター</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">フォートナイト公式大会のアジア配信で、アシスタントディレクターを担当。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
+<div style="max-width:1200px;margin:0 auto;padding:112px 32px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between">
+<div><p class="en" style="margin:0;color:#0A72B0;font-size:13px;font-weight:700">FIELD MAP</p><h2 style="margin:10px 0 0;font-size:34px;font-weight:900">現場マップ</h2></div>
+<p style="margin:0;font-size:14px;color:#4A5561;line-height:1.8">これまで関わった現場を地図にしました。ピンを押すと、その地域の実績が見られます。</p>
 </div>
-</button>
-
-
-<button type="button" class="wcard" data-work="1" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.07 – 10</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">墨田区 × INSOMNIA × iU ── GeeSPORTS 全国大会</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">コーチ兼応援団</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">iU・墨田区・eスポーツプロチーム「INSOMNIA」による官民学連携の取り組み。墨田区代表チームがGeeSPORTS全国大会で全国3位に。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="2" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-<img src="https://pbs.twimg.com/media/HPxeJlwa4AIFL1s?format=jpg&name=large" alt="PRIDE LEAGUE 2026 split1 – split3 の集合写真" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#E6EBEF">
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.06 – 10</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">PRIDE LEAGUE 2026 split1 – split3</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">代表責任者（split1）／イベント制作</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">フォートナイトのリーグ戦「PRIDE」。split1では全体責任者を務め、split3（神戸）ではイベント制作チームとして参加。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="3" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.08</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">EDGE 夏祭り</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">STAFF副責任者</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">オフラインイベントのスタッフ統括を副責任者として担当。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="4" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.06</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">学内サッカー パブリックビューイング</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">発案・企画</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">「学校でサッカーが観たい！」という思いつきから、大学でのパブリックビューイングを実現。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="5" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.04</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">FNCS 2026 メジャー1 グランドファイナル ASIA放送</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">配信デザイン・試合後の画像制作</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">公式大会のアジア向け放送で、試合後の画像制作などを担当。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="6" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.04</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">BLAZE 2026 GRAND FINAL</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">運営スタッフ</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">KONAMI eスポーツ学院で開催されたBLAZEシリーズの決勝。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="7" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2025.03 – 2026.04</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">BLAZE シリーズ</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">イベントプランナー／カメラマン</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">VAMOS主催、PRIDEとは異なる新しい大会形式のフォートナイトイベント。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="8" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.03</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">24時間タイマン企画 〜キャプテンしょーた〜</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">運営サポート</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">キャプテンしょーた氏主催のオフラインイベント。EDGEメンバーと1対1で対戦・交流し、グッズ販売と交流会も実施。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="9" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.02</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">PRIDE OSAKA with ジェンスク</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">Fortnite部門 イベントディレクター</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">大阪府が主催する初のeスポーツイベント「ジェンスク」（Osaka GeN Scramble）で、Fortnite部門のディレクターを担当。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="10" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2025.03 – 12</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">PRIDE 2025 シリーズ</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">運営（裏方）・グッズ企画</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">東京タワーでのCHAMPIONSHIPまで、シリーズを裏方として完走。LYNXおみくじ企画を考案。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="11" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2025.11 – 12</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">フォートナイトカーニバル in 東京コミコン</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">運営・進行サポート</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">ゲストのプレイやトークを企画した90分のステージイベント。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="12" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2025.11</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">eスポーツ×就活フェス Supported by LHH</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">運営</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">ゲーム好きの学生・若手社会人と、カルチャーに理解のある企業をつなぐ就活フェス。「ちょっと先のおもしろい未来 2025」と同日併設開催。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="13" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2025.08</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">MediAlpha</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">学生スタッフ</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">iUの活動として学生スタッフで参加。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="14" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2026.11</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">ちょもろー2026</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">スタッフ</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">東京・竹芝で開催された「ちょっと先のおもしろい未来（ちょもろー）2026」に、スタッフとして参加。モビリティ体験ブースを担当。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="15" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">2025.07</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">明星中学校・高等学校 課題研究アシスタント</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">アシスタント</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">中学3年生・高校1年生の課題研究に、アシスタントとして伴走。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-
-<button type="button" class="wcard" data-work="16" style="text-align:left;font:inherit;color:inherit;cursor:pointer;background:#FFFFFF;border:0;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(20,24,29,.06)">
-
-
-<div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1">
-<p class="en" style="margin:0;font-size:12px;color:#0A72B0;font-weight:700">高校在学中</p>
-<h3 style="margin:0;font-size:18px;font-weight:700;line-height:1.5">「よく回るコマを作ってみよう！」</h3>
-<p style="margin:0;font-size:13px;font-weight:700;color:#3A444F">講師ボランティア</p>
-<p style="margin:0;font-size:14px;line-height:1.8;color:#5B6672">札幌日本大学中学校・高等学校 × ブランチ札幌月寒の、小学生向けものづくりイベント。</p>
-<p style="margin:auto 0 0;padding-top:8px;font-size:13px;font-weight:700;color:#0A72B0">詳細を見る →</p>
-</div>
-</button>
-
-</div>
-</div>
+<div class="mapwrap"><div class="mapcol"><div class="map" style="aspect-ratio:520/600"><svg viewBox="0 0 520 600" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><path d="M388 28h0M380 36h0M388 36h0M396 36h0M380 44h0M388 44h0M396 44h0M388 52h0M396 52h0M404 52h0M388 60h0M396 60h0M404 60h0M412 60h0M388 68h0M396 68h0M404 68h0M412 68h0M420 68h0M380 76h0M388 76h0M396 76h0M404 76h0M412 76h0M420 76h0M428 76h0M380 84h0M388 84h0M396 84h0M404 84h0M412 84h0M420 84h0M428 84h0M436 84h0M484 84h0M380 92h0M388 92h0M396 92h0M404 92h0M412 92h0M420 92h0M428 92h0M436 92h0M444 92h0M452 92h0M460 92h0M468 92h0M476 92h0M380 100h0M388 100h0M396 100h0M404 100h0M412 100h0M420 100h0M428 100h0M436 100h0M444 100h0M452 100h0M460 100h0M468 100h0M476 100h0M372 108h0M380 108h0M388 108h0M396 108h0M404 108h0M412 108h0M420 108h0M428 108h0M436 108h0M444 108h0M452 108h0M460 108h0M468 108h0M476 108h0M484 108h0M372 116h0M380 116h0M388 116h0M396 116h0M404 116h0M412 116h0M420 116h0M428 116h0M436 116h0M444 116h0M452 116h0M460 116h0M468 116h0M476 116h0M484 116h0M348 124h0M356 124h0M364 124h0M372 124h0M380 124h0M388 124h0M396 124h0M404 124h0M412 124h0M420 124h0M428 124h0M436 124h0M444 124h0M452 124h0M460 124h0M468 124h0M476 124h0M484 124h0M348 132h0M356 132h0M364 132h0M372 132h0M380 132h0M388 132h0M396 132h0M404 132h0M412 132h0M420 132h0M428 132h0M436 132h0M444 132h0M452 132h0M340 140h0M348 140h0M356 140h0M364 140h0M372 140h0M380 140h0M388 140h0M396 140h0M404 140h0M412 140h0M420 140h0M428 140h0M436 140h0M332 148h0M340 148h0M356 148h0M364 148h0M372 148h0M388 148h0M396 148h0M404 148h0M412 148h0M420 148h0M428 148h0M332 156h0M404 156h0M412 156h0M420 156h0M428 156h0M332 164h0M340 164h0M420 164h0M428 164h0M340 172h0M348 172h0M356 172h0M332 180h0M340 180h0M356 180h0M332 188h0M340 188h0M356 196h0M364 196h0M372 196h0M340 204h0M348 204h0M340 212h0M348 212h0M332 220h0M340 220h0M348 220h0M356 220h0M364 220h0M372 220h0M332 228h0M340 228h0M348 228h0M356 228h0M364 228h0M372 228h0M332 236h0M340 236h0M348 236h0M356 236h0M364 236h0M372 236h0M380 236h0M332 244h0M340 244h0M348 244h0M356 244h0M364 244h0M372 244h0M380 244h0M324 252h0M332 252h0M340 252h0M348 252h0M356 252h0M364 252h0M372 252h0M380 252h0M332 260h0M340 260h0M348 260h0M356 260h0M364 260h0M372 260h0M380 260h0M388 260h0M332 268h0M340 268h0M348 268h0M356 268h0M364 268h0M372 268h0M380 268h0M388 268h0M332 276h0M340 276h0M348 276h0M356 276h0M364 276h0M372 276h0M380 276h0M332 284h0M340 284h0M348 284h0M356 284h0M364 284h0M372 284h0M380 284h0M324 292h0M332 292h0M340 292h0M348 292h0M356 292h0M364 292h0M372 292h0M324 300h0M332 300h0M340 300h0M348 300h0M356 300h0M364 300h0M372 300h0M316 308h0M324 308h0M332 308h0M340 308h0M348 308h0M356 308h0M364 308h0M372 308h0M284 316h0M316 316h0M324 316h0M332 316h0M340 316h0M348 316h0M356 316h0M284 324h0M316 324h0M324 324h0M332 324h0M340 324h0M348 324h0M356 324h0M300 332h0M308 332h0M316 332h0M324 332h0M332 332h0M340 332h0M348 332h0M356 332h0M300 340h0M308 340h0M316 340h0M324 340h0M332 340h0M340 340h0M348 340h0M356 340h0M244 348h0M292 348h0M300 348h0M308 348h0M316 348h0M324 348h0M332 348h0M340 348h0M348 348h0M356 348h0M236 356h0M284 356h0M292 356h0M300 356h0M308 356h0M316 356h0M324 356h0M332 356h0M340 356h0M348 356h0M356 356h0M236 364h0M260 364h0M268 364h0M276 364h0M284 364h0M292 364h0M300 364h0M308 364h0M316 364h0M324 364h0M332 364h0M340 364h0M348 364h0M356 364h0M236 372h0M244 372h0M252 372h0M260 372h0M268 372h0M276 372h0M284 372h0M292 372h0M300 372h0M308 372h0M316 372h0M324 372h0M332 372h0M340 372h0M348 372h0M228 380h0M236 380h0M244 380h0M252 380h0M260 380h0M268 380h0M276 380h0M284 380h0M292 380h0M300 380h0M308 380h0M316 380h0M324 380h0M332 380h0M340 380h0M348 380h0M228 388h0M236 388h0M244 388h0M252 388h0M260 388h0M268 388h0M276 388h0M284 388h0M292 388h0M300 388h0M308 388h0M316 388h0M324 388h0M332 388h0M340 388h0M220 396h0M228 396h0M236 396h0M244 396h0M252 396h0M260 396h0M268 396h0M276 396h0M284 396h0M292 396h0M300 396h0M308 396h0M316 396h0M324 396h0M332 396h0M340 396h0M212 404h0M220 404h0M228 404h0M236 404h0M244 404h0M252 404h0M260 404h0M268 404h0M276 404h0M284 404h0M292 404h0M300 404h0M308 404h0M316 404h0M324 404h0M332 404h0M340 404h0M348 404h0M180 412h0M188 412h0M212 412h0M220 412h0M228 412h0M236 412h0M244 412h0M252 412h0M260 412h0M268 412h0M276 412h0M284 412h0M292 412h0M300 412h0M308 412h0M316 412h0M324 412h0M332 412h0M340 412h0M348 412h0M116 420h0M124 420h0M132 420h0M140 420h0M148 420h0M156 420h0M164 420h0M172 420h0M180 420h0M188 420h0M196 420h0M204 420h0M212 420h0M220 420h0M228 420h0M236 420h0M244 420h0M252 420h0M260 420h0M268 420h0M276 420h0M284 420h0M292 420h0M300 420h0M308 420h0M316 420h0M332 420h0M340 420h0M108 428h0M116 428h0M124 428h0M132 428h0M140 428h0M148 428h0M156 428h0M164 428h0M172 428h0M180 428h0M188 428h0M196 428h0M204 428h0M212 428h0M220 428h0M228 428h0M236 428h0M244 428h0M252 428h0M260 428h0M268 428h0M276 428h0M284 428h0M292 428h0M300 428h0M332 428h0M340 428h0M100 436h0M108 436h0M116 436h0M124 436h0M132 436h0M140 436h0M148 436h0M156 436h0M164 436h0M172 436h0M180 436h0M188 436h0M196 436h0M204 436h0M212 436h0M220 436h0M228 436h0M244 436h0M252 436h0M260 436h0M268 436h0M276 436h0M284 436h0M300 436h0M92 444h0M100 444h0M108 444h0M116 444h0M124 444h0M132 444h0M140 444h0M148 444h0M156 444h0M164 444h0M172 444h0M180 444h0M188 444h0M196 444h0M204 444h0M212 444h0M220 444h0M228 444h0M244 444h0M252 444h0M260 444h0M268 444h0M276 444h0M300 444h0M84 452h0M92 452h0M100 452h0M108 452h0M116 452h0M124 452h0M132 452h0M140 452h0M148 452h0M196 452h0M204 452h0M212 452h0M220 452h0M228 452h0M12 460h0M68 460h0M76 460h0M84 460h0M92 460h0M100 460h0M108 460h0M116 460h0M124 460h0M188 460h0M196 460h0M204 460h0M212 460h0M220 460h0M228 460h0M236 460h0M60 468h0M68 468h0M76 468h0M84 468h0M92 468h0M108 468h0M148 468h0M156 468h0M164 468h0M188 468h0M196 468h0M204 468h0M212 468h0M52 476h0M100 476h0M116 476h0M124 476h0M132 476h0M140 476h0M148 476h0M156 476h0M164 476h0M188 476h0M196 476h0M204 476h0M212 476h0M52 484h0M60 484h0M116 484h0M124 484h0M132 484h0M140 484h0M148 484h0M156 484h0M164 484h0M196 484h0M204 484h0M36 492h0M44 492h0M52 492h0M60 492h0M68 492h0M76 492h0M100 492h0M108 492h0M116 492h0M124 492h0M132 492h0M156 492h0M28 500h0M36 500h0M44 500h0M52 500h0M60 500h0M68 500h0M76 500h0M84 500h0M108 500h0M116 500h0M124 500h0M36 508h0M52 508h0M60 508h0M68 508h0M76 508h0M84 508h0M108 508h0M116 508h0M28 516h0M36 516h0M52 516h0M60 516h0M68 516h0M76 516h0M84 516h0M116 516h0M52 524h0M60 524h0M68 524h0M76 524h0M36 532h0M52 532h0M60 532h0M68 532h0M76 532h0M44 540h0M52 540h0M60 540h0M68 540h0M76 540h0M44 548h0M52 548h0M60 548h0M68 548h0M76 548h0M44 556h0M60 556h0M68 556h0M44 564h0M60 564h0M60 572h0" fill="none" stroke="#C9D3DC" stroke-width="5" stroke-linecap="round"/></svg><button type="button" class="pin" data-place="tokyo" aria-pressed="true" aria-label="東京・首都圏の実績 10件" style="left:62.1%;top:68.6%;width:64px;height:64px">10</button><span class="pinlabel" aria-hidden="true" style="left:62.1%;top:68.6%;transform:translate(-50%,calc(32.0px + 6px))">東京</span>
+<button type="button" class="pin" data-place="kansai" aria-pressed="false" aria-label="関西（大阪・神戸）の実績 3件" style="left:37.1%;top:74.6%;width:50px;height:50px">3</button><span class="pinlabel" aria-hidden="true" style="left:37.1%;top:74.6%;transform:translate(-50%,calc(25.0px + 6px))">関西</span>
+<button type="button" class="pin" data-place="sapporo" aria-pressed="false" aria-label="札幌の実績 1件" style="left:71.1%;top:21.3%;width:46px;height:46px">1</button><span class="pinlabel" aria-hidden="true" style="left:71.1%;top:21.3%;transform:translate(-50%,calc(23.0px + 6px))">札幌</span>
+</div><div class="chips"><button type="button" class="chip" data-place="online" aria-pressed="false">オンライン（配信）　2</button>
+<button type="button" class="chip" data-place="other" aria-pressed="false">その他　3</button>
+</div></div><div class="panels"><div class="panel" data-panel="tokyo"><div class="ph2"><h3>東京・首都圏</h3><p class="en">10 WORKS</p></div><div class="list"><button type="button" class="wcard row" data-work="1"><span class="tx"><span class="d">2026.07 – 10</span><span class="t">墨田区 × INSOMNIA × iU ── GeeSPORTS 全国大会</span><span class="m">コーチ兼応援団　·　墨田区／大阪（決勝）</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="2"><img src="https://pbs.twimg.com/media/HPxeJlwa4AIFL1s?format=jpg&amp;name=large" alt="" loading="lazy"><span class="tx"><span class="d">2026.06 – 10</span><span class="t">PRIDE LEAGUE 2026 split1 – split3</span><span class="m">代表責任者（split1）／イベント制作　·　東京／神戸（split3）</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="4"><span class="tx"><span class="d">2026.06</span><span class="t">学内サッカー パブリックビューイング</span><span class="m">発案・企画　·　iU（東京）</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="6"><span class="tx"><span class="d">2026.04</span><span class="t">BLAZE 2026 GRAND FINAL</span><span class="m">運営スタッフ　·　KONAMI eスポーツ学院</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="7"><span class="tx"><span class="d">2025.03 – 2026.04</span><span class="t">BLAZE シリーズ</span><span class="m">イベントプランナー／カメラマン　·　RED° TOKYO TOWER ほか</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="10"><span class="tx"><span class="d">2025.03 – 12</span><span class="t">PRIDE 2025 シリーズ</span><span class="m">運営（裏方）・グッズ企画　·　東京タワー ほか</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="11"><span class="tx"><span class="d">2025.11 – 12</span><span class="t">フォートナイトカーニバル in 東京コミコン</span><span class="m">運営・進行サポート　·　東京コミコン</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="12"><span class="tx"><span class="d">2025.11</span><span class="t">eスポーツ×就活フェス Supported by LHH</span><span class="m">運営　·　東京ポートシティ竹芝</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="14"><span class="tx"><span class="d">2026.11</span><span class="t">ちょもろー2026</span><span class="m">スタッフ　·　竹芝（東京）</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="15"><span class="tx"><span class="d">2025.07</span><span class="t">明星中学校・高等学校 課題研究アシスタント</span><span class="m">アシスタント　·　明星中学校・高等学校</span></span><span class="ar" aria-hidden="true">→</span></button>
+</div></div>
+<div class="panel" data-panel="kansai" hidden><div class="ph2"><h3>関西（大阪・神戸）</h3><p class="en">3 WORKS</p></div><div class="list"><button type="button" class="wcard row" data-work="1"><span class="tx"><span class="d">2026.07 – 10</span><span class="t">墨田区 × INSOMNIA × iU ── GeeSPORTS 全国大会</span><span class="m">コーチ兼応援団　·　墨田区／大阪（決勝）</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="2"><img src="https://pbs.twimg.com/media/HPxeJlwa4AIFL1s?format=jpg&amp;name=large" alt="" loading="lazy"><span class="tx"><span class="d">2026.06 – 10</span><span class="t">PRIDE LEAGUE 2026 split1 – split3</span><span class="m">代表責任者（split1）／イベント制作　·　東京／神戸（split3）</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="9"><span class="tx"><span class="d">2026.02</span><span class="t">PRIDE OSAKA with ジェンスク</span><span class="m">Fortnite部門 イベントディレクター　·　大阪</span></span><span class="ar" aria-hidden="true">→</span></button>
+</div></div>
+<div class="panel" data-panel="sapporo" hidden><div class="ph2"><h3>札幌</h3><p class="en">1 WORKS</p></div><div class="list"><button type="button" class="wcard row" data-work="16"><span class="tx"><span class="d">高校在学中</span><span class="t">「よく回るコマを作ってみよう！」</span><span class="m">講師ボランティア　·　ブランチ札幌月寒</span></span><span class="ar" aria-hidden="true">→</span></button>
+</div></div>
+<div class="panel" data-panel="online" hidden><div class="ph2"><h3>オンライン（配信）</h3><p class="en">2 WORKS</p></div><div class="list"><button type="button" class="wcard row" data-work="0"><span class="tx"><span class="d">2026.10</span><span class="t">FNCS 2026 ソロ ASIA</span><span class="m">アシスタントディレクター　·　オンライン配信</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="5"><span class="tx"><span class="d">2026.04</span><span class="t">FNCS 2026 メジャー1 グランドファイナル ASIA放送</span><span class="m">配信デザイン・試合後の画像制作　·　オンライン配信</span></span><span class="ar" aria-hidden="true">→</span></button>
+</div></div>
+<div class="panel" data-panel="other" hidden><div class="ph2"><h3>その他</h3><p class="en">3 WORKS</p></div><div class="list"><button type="button" class="wcard row" data-work="3"><span class="tx"><span class="d">2026.08</span><span class="t">EDGE 夏祭り</span><span class="m">STAFF副責任者　·　場所未登録</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="8"><span class="tx"><span class="d">2026.03</span><span class="t">24時間タイマン企画 〜キャプテンしょーた〜</span><span class="m">運営サポート　·　場所未登録</span></span><span class="ar" aria-hidden="true">→</span></button>
+<button type="button" class="wcard row" data-work="13"><span class="tx"><span class="d">2025.08</span><span class="t">MediAlpha</span><span class="m">学生スタッフ　·　場所未登録</span></span><span class="ar" aria-hidden="true">→</span></button>
+</div></div>
+</div></div></div>
 </section>
 
 <section id="career" style="max-width:1200px;margin:0 auto;padding:112px 32px;display:flex;flex-wrap:wrap;gap:48px">
@@ -437,6 +272,11 @@ html{scroll-behavior:smooth}
     dlg.showModal(); dlg.scrollTop=0;
   }
   document.querySelectorAll('[data-work]').forEach(function(b){b.addEventListener('click',function(){open(+b.getAttribute('data-work'));});});
+  document.querySelectorAll('#works [data-place]').forEach(function(b){b.addEventListener('click',function(){
+    var id=b.getAttribute('data-place');
+    document.querySelectorAll('#works [data-place]').forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-place')===id?'true':'false');});
+    document.querySelectorAll('#works [data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==id;});
+  });});
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
 
   var f=document.getElementById('contact-form'),w=document.getElementById('form-wrap'),ok=document.getElementById('sent');
